@@ -1,0 +1,170 @@
+<!-- Example usage of the Primary Button Component -->
+<div class="p-8 space-y-8 bg-gray-100 min-h-screen">
+
+  <h1 class="text-3xl font-bold text-gray-800 mb-8">Primary Button Component - Figma Design System</h1>
+
+  <!-- All Sizes with Primary Variant -->
+  <section>
+    <h2 class="text-xl font-semibold mb-4 text-gray-700">Tamaños (Primary Variant)</h2>
+    <div class="flex items-center gap-4 flex-wrap">
+      <app-primary-button size="sm" [showIcon]="true">Pequeño</app-primary-button>
+      <app-primary-button size="md" [showIcon]="true">Mediano</app-primary-button>
+      <app-primary-button size="lg" [showIcon]="true">Grande</app-primary-button>
+    </div>
+  </section>
+
+  <!-- All Variants with Medium Size -->
+  <section>
+    <h2 class="text-xl font-semibold mb-4 text-gray-700">Variantes (Medium Size)</h2>
+    <div class="flex items-center gap-4 flex-wrap">
+      <app-primary-button variant="primary" [showIcon]="true">Primario</app-primary-button>
+      <app-primary-button variant="secondary" [showIcon]="true">Secundario</app-primary-button>
+      <app-primary-button variant="danger" [showIcon]="true">Peligro</app-primary-button>
+      <app-primary-button variant="ghost" [showIcon]="true">Fantasma</app-primary-button>
+    </div>
+  </section>
+
+  <!-- Interactive States -->
+  <section>
+    <h2 class="text-xl font-semibold mb-4 text-gray-700">Estados Interactivos</h2>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <h3 class="text-md font-medium mb-2 text-gray-600">Estados Normales</h3>
+        <div class="flex items-center gap-2 flex-wrap">
+          <app-primary-button>Normal</app-primary-button>
+          <app-primary-button [disabled]="true">Deshabilitado</app-primary-button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-md font-medium mb-2 text-gray-600">Con Íconos</h3>
+        <div class="flex items-center gap-2 flex-wrap">
+          <app-primary-button [showIcon]="true">Con Ícono</app-primary-button>
+          <app-primary-button [showIcon]="true" [disabled]="true">Ícono Deshabilitado</app-primary-button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Width Options -->
+  <section>
+    <h2 class="text-xl font-semibold mb-4 text-gray-700">Opciones de Ancho</h2>
+    <div class="space-y-4">
+
+      <!-- Auto Width (Default) -->
+      <div>
+        <h3 class="text-md font-medium mb-2 text-gray-600">Auto (Por defecto) - Se ajusta al contenido</h3>
+        <div class="flex gap-2">
+          <app-primary-button width="auto">Corto</app-primary-button>
+          <app-primary-button width="auto">Texto más largo aquí</app-primary-button>
+        </div>
+      </div>
+
+      <!-- Full Width -->
+      <div>
+        <h3 class="text-md font-medium mb-2 text-gray-600">Full - Ocupa todo el ancho del contenedor</h3>
+        <div class="max-w-md">
+          <app-primary-button width="full">Botón de ancho completo</app-primary-button>
+        </div>
+      </div>
+
+      <!-- Fit Width -->
+      <div>
+        <h3 class="text-md font-medium mb-2 text-gray-600">Fit - Se ajusta exactamente al contenido</h3>
+        <div class="flex gap-2">
+          <app-primary-button width="fit">Fit</app-primary-button>
+          <app-primary-button width="fit">Texto más largo</app-primary-button>
+        </div>
+      </div>
+
+      <!-- Comparison in containers -->
+      <div>
+        <h3 class="text-md font-medium mb-2 text-gray-600">Comparación en contenedores de diferentes tamaños</h3>
+        <div class="space-y-3">
+          <div class="w-48 bg-gray-200 p-2 rounded">
+            <p class="text-xs text-gray-600 mb-1">Contenedor pequeño (w-48)</p>
+            <app-primary-button width="full">Full Width</app-primary-button>
+          </div>
+          <div class="w-96 bg-gray-200 p-2 rounded">
+            <p class="text-xs text-gray-600 mb-1">Contenedor mediano (w-96)</p>
+            <app-primary-button width="full">Full Width</app-primary-button>
+          </div>
+          <div class="w-full bg-gray-200 p-2 rounded">
+            <p class="text-xs text-gray-600 mb-1">Contenedor completo</p>
+            <app-primary-button width="full">Full Width</app-primary-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Combinations Grid -->
+  <section>
+    <h2 class="text-xl font-semibold mb-4 text-gray-700">Todas las Combinaciones</h2>
+    <div class="grid grid-cols-3 gap-4">
+      <!-- Primary Variant -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-medium text-gray-600">Primary</h3>
+        <app-primary-button variant="primary" size="sm">SM Primary</app-primary-button>
+        <app-primary-button variant="primary" size="md">MD Primary</app-primary-button>
+        <app-primary-button variant="primary" size="lg">LG Primary</app-primary-button>
+      </div>
+
+      <!-- Secondary Variant -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-medium text-gray-600">Secondary</h3>
+        <app-primary-button variant="secondary" size="sm">SM Secondary</app-primary-button>
+        <app-primary-button variant="secondary" size="md">MD Secondary</app-primary-button>
+        <app-primary-button variant="secondary" size="lg">LG Secondary</app-primary-button>
+      </div>
+
+      <!-- Danger Variant -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-medium text-gray-600">Danger</h3>
+        <app-primary-button variant="danger" size="sm">SM Danger</app-primary-button>
+        <app-primary-button variant="danger" size="md">MD Danger</app-primary-button>
+        <app-primary-button variant="danger" size="lg">LG Danger</app-primary-button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Use Cases -->
+  <section>
+    <h2 class="text-xl font-semibold mb-4 text-gray-700">Casos de Uso Reales</h2>
+    <div class="space-y-6">
+
+      <!-- Login Form Example -->
+      <div>
+        <h3 class="text-md font-medium mb-2 text-gray-600">Formulario de Login</h3>
+        <div class="max-w-sm bg-white p-4 rounded-lg shadow">
+          <div class="space-y-3">
+            <input type="text" placeholder="Usuario" class="w-full px-3 py-2 border rounded">
+            <input type="password" placeholder="Contraseña" class="w-full px-3 py-2 border rounded">
+            <app-primary-button width="full" type="submit">Iniciar Sesión</app-primary-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div>
+        <h3 class="text-md font-medium mb-2 text-gray-600">Botones de Acción</h3>
+        <div class="flex gap-2">
+          <app-primary-button variant="secondary">Cancelar</app-primary-button>
+          <app-primary-button variant="primary">Confirmar</app-primary-button>
+          <app-primary-button variant="danger">Eliminar</app-primary-button>
+        </div>
+      </div>
+
+      <!-- Card Actions -->
+      <div>
+        <h3 class="text-md font-medium mb-2 text-gray-600">Acciones de Tarjeta</h3>
+        <div class="max-w-xs bg-white p-4 rounded-lg shadow space-y-3">
+          <h4 class="font-semibold">Configuración</h4>
+          <p class="text-sm text-gray-600">Ajusta tus preferencias</p>
+          <app-primary-button width="full" size="sm">Configurar</app-primary-button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,137 @@
+<!-- Pantalla de Login - Diseño exacto de Figma -->
+<div class="bg-gray-100 min-h-screen flex flex-col items-center justify-center px-8 py-8 gap-6">
+
+  <!-- Card principal del login - Medidas exactas de Figma: 448x584px -->
+  <div class="bg-white rounded-2xl shadow-[0px_8px_12px_6px_rgba(0,0,0,0.15),0px_4px_4px_0px_rgba(0,0,0,0.3)] p-8 w-[448px] flex flex-col items-center" style="gap: 25px;">
+
+    <!-- Ícono - Tamaño exacto: 64x64px, fondo #193CB8 -->
+    <div class="bg-[#193cb8] rounded-xl p-4 w-16 h-16 flex items-center justify-center shrink-0">
+      <div class="w-8 h-8">
+        <!-- Ícono SVG desde Figma -->
+        <svg class="w-full h-full text-white" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L2 7v10c0 5.55 3.84 9.739 9 11 5.16-1.261 9-5.45 9-11V7l-10-5z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Título - Medidas exactas: w-[227px] -->
+    <div class="flex flex-col gap-2 items-center text-center w-[227px] shrink-0">
+      <!-- Título principal: Inter Bold 24px, line-height 32px, color #364153 -->
+      <h1 class="font-bold text-2xl leading-8 text-[#364153] w-full">
+        Minera Los Andes
+      </h1>
+      <!-- Subtítulo: Inter Medium 14px, line-height 20px, color #364153 -->
+      <p class="font-medium text-sm leading-5 text-[#364153] w-full">
+        Sistema de Gestión de Turnos
+      </p>
+    </div>
+
+    <!-- Formulario - Ancho exacto: w-[384px] -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="w-[384px] flex flex-col shrink-0" style="gap: 25px;">
+
+      <!-- Campo Usuario -->
+      <div class="flex flex-col" style="gap: 8px;">
+        <!-- Label: Inter SemiBold 14px, line-height 20px, color #364153 -->
+        <label for="username" class="font-semibold text-sm leading-5 text-[#364153]">
+          Usuario
+        </label>
+        <!-- Input exacto: h-[50px], border gray-200, placeholder #99A1AF -->
+        <div class="relative">
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            placeholder="Ingrese su usuario"
+            class="w-full h-[50px] px-4 py-3 border border-gray-200 rounded-lg text-sm font-medium leading-5 placeholder-[#99a1af] focus:outline-none focus:ring-2 focus:ring-[#193cb8] focus:border-transparent"
+            [class.border-red-300]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+          />
+        </div>
+        <!-- Espacio reservado fijo para mensaje de error (altura mínima 20px) -->
+        <div class="h-2 flex items-start">
+          @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
+            <p class="text-red-500 text-xs leading-5 transition-opacity duration-200">El usuario es requerido</p>
+          }
+        </div>
+      </div>
+
+      <!-- Campo Contraseña -->
+      <div class="flex flex-col" style="gap: 8px;">
+        <!-- Label: Inter SemiBold 14px, line-height 20px, color #364153 -->
+        <label for="password" class="font-semibold text-sm leading-5 text-[#364153]">
+          Contraseña
+        </label>
+        <!-- Input exacto: h-[50px], border gray-200, placeholder #99A1AF -->
+        <div class="relative">
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Ingrese su contraseña"
+            class="w-full h-[50px] px-4 py-3 border border-gray-200 rounded-lg text-sm font-normal leading-5 placeholder-[#99a1af] focus:outline-none focus:ring-2 focus:ring-[#193cb8] focus:border-transparent"
+            [class.border-red-300]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+          />
+        </div>
+        <!-- Espacio reservado fijo para mensaje de error (altura mínima 20px) -->
+        <div class="h-2 flex items-start">
+          @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+            <p class="text-red-500 text-xs leading-5 transition-opacity duration-200">La contraseña es requerida</p>
+          }
+        </div>
+      </div>
+
+      <!-- Checkbox Recordar sesión - Centrado como en Figma -->
+      <div class="flex items-center justify-center w-full" style="gap: 8px;">
+        <!-- Checkbox exacto: 16x16px, border gray-400, rounded-sm -->
+        <input
+          id="remember"
+          type="checkbox"
+          formControlName="remember"
+          class="w-4 h-4 border border-gray-400 rounded-sm text-[#193cb8] focus:ring-[#193cb8] focus:ring-2"
+        />
+        <!-- Label: Inter Regular 14px, line-height 20px, color #364153 -->
+        <label for="remember" class="font-normal text-sm leading-5 text-[#364153]">
+          Recordar sesión
+        </label>
+      </div>
+
+      <!-- Botón usando el componente compartido - Medidas exactas: w-[384px] h-[48px] -->
+      <div class="flex justify-center">
+        <app-primary-button
+          [disabled]="isLoading()"
+          width="full"
+          variant="primary"
+          size="md"
+          [showIcon]="false"
+          type="submit"
+        >
+          @if (isLoading()) {
+            Iniciando sesión...
+          } @else {
+            Iniciar Sesión
+          }
+        </app-primary-button>
+      </div>
+
+      <!-- ¿Olvidaste tu contraseña? - Inter Medium 14px, line-height 20px, color #193CB8 -->
+      <div class="text-center">
+        <button
+          type="button"
+          class="font-medium text-sm leading-5 text-[#193cb8] hover:underline focus:outline-none"
+          (click)="onForgotPassword()"
+        >
+          ¿Olvidaste tu contraseña?
+        </button>
+      </div>
+    </form>
+
+    <!-- Separador - height exacto: 20px, opacity 75% -->
+    <div class="h-5 opacity-75 shrink-0 w-[448px]"></div>
+  </div>
+
+  <!-- Footer fuera del card - Inter Medium 14px, line-height 20px, color #4A5565 -->
+  <div class="text-center">
+    <p class="font-medium text-sm leading-5 text-[#4a5565]">
+      © 2024 Minera Los Andes. Todos los derechos reservados.
+    </p>
+  </div>
+</div>

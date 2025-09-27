@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__figma-remote-mcp__get_code",
+      "mcp__figma-remote-mcp__get_metadata",
+      "mcp__figma-remote-mcp__get_screenshot"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

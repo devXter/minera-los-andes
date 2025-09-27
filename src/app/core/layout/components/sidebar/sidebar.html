@@ -1,0 +1,208 @@
+<nav class="h-full flex flex-col" role="navigation" aria-label="Main navigation">
+  <!-- Header section with logo/brand -->
+  <div class="px-3 py-4 border-b border-slate-200">
+    <div class="flex items-center justify-between">
+      @if (isExpanded()) {
+        <div class="flex items-center gap-2">
+          <img
+            src="/assets/logo.png"
+            alt="Minera Los Andes"
+            class="h-8 w-8 object-contain"
+          >
+          <span class="text-sm font-semibold text-sky-950">Minera Los Andes</span>
+        </div>
+      } @else {
+        <img
+          src="/assets/logo.png"
+          alt="Minera Los Andes"
+          class="h-8 w-8 object-contain mx-auto"
+        >
+      }
+
+      <!-- Toggle button -->
+      <button
+        (click)="toggleExpanded()"
+        class="p-1.5 rounded-md hover:bg-slate-100 transition-colors duration-200"
+        [attr.aria-label]="isExpanded() ? 'Collapse sidebar' : 'Expand sidebar'"
+        [attr.aria-expanded]="isExpanded()"
+      >
+        @if (isExpanded()) {
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-sky-950"
+          >
+            <polyline points="11 17 6 12 11 7"></polyline>
+            <polyline points="18 17 13 12 18 7"></polyline>
+          </svg>
+        } @else {
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-sky-950"
+          >
+            <polyline points="7 17 12 12 7 7"></polyline>
+            <polyline points="14 17 19 12 14 7"></polyline>
+          </svg>
+        }
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation items -->
+  <div class="flex-1 px-3 py-4 overflow-y-auto">
+    <ul class="space-y-1" role="list">
+      @for (item of navigationItems; track item.id) {
+        <li>
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: false }"
+            [class]="navItemClasses()(item.id)"
+            [attr.aria-current]="isItemActive(item.id) ? 'page' : null"
+            [attr.title]="!isExpanded() ? item.label : null"
+            (click)="navigateToItem(item)"
+            (mouseenter)="setHoveredItem(item.id)"
+            (mouseleave)="setHoveredItem(null)"
+            role="link"
+          >
+            <!-- Icon -->
+            <lucide-icon
+              [img]="item.icon"
+              [class]="iconClasses()(item.id)"
+              [attr.aria-hidden]="true"
+            ></lucide-icon>
+
+            <!-- Label -->
+            @if (isExpanded()) {
+              <span [class]="labelClasses()(item.id)">
+                {{ item.label }}
+              </span>
+            }
+
+            <!-- Active indicator for collapsed state -->
+            @if (!isExpanded() && isItemActive(item.id)) {
+              <div
+                class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-sky-900 rounded-r-full"
+                aria-hidden="true"
+              ></div>
+            }
+          </a>
+
+          <!-- Tooltip for collapsed state -->
+          @if (!isExpanded() && hoveredItemId() === item.id) {
+            <div
+              class="absolute left-full ml-2 px-2 py-1 bg-slate-900 text-white text-xs rounded-md whitespace-nowrap z-50"
+              role="tooltip"
+            >
+              {{ item.label }}
+              @if (item.description) {
+                <span class="block text-slate-400 text-xs mt-0.5">
+                  {{ item.description }}
+                </span>
+              }
+              <div
+                class="absolute right-full top-1/2 -translate-y-1/2 w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-4 border-r-slate-900"
+                aria-hidden="true"
+              ></div>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+
+  <!-- Size selector (optional - for demo purposes) -->
+  @if (isExpanded()) {
+    <div class="px-3 py-3 border-t border-slate-200">
+      <div class="text-xs text-slate-500 mb-2">Tamaño de interfaz</div>
+      <div class="flex gap-1">
+        <button
+          (click)="setSize('small')"
+          [class.bg-blue-100]="size() === 'small'"
+          [class.text-sky-900]="size() === 'small'"
+          [class.bg-slate-100]="size() !== 'small'"
+          [class.text-slate-600]="size() !== 'small'"
+          class="flex-1 px-2 py-1 text-xs rounded transition-colors duration-200"
+          [attr.aria-pressed]="size() === 'small'"
+        >
+          S
+        </button>
+        <button
+          (click)="setSize('medium')"
+          [class.bg-blue-100]="size() === 'medium'"
+          [class.text-sky-900]="size() === 'medium'"
+          [class.bg-slate-100]="size() !== 'medium'"
+          [class.text-slate-600]="size() !== 'medium'"
+          class="flex-1 px-2 py-1 text-xs rounded transition-colors duration-200"
+          [attr.aria-pressed]="size() === 'medium'"
+        >
+          M
+        </button>
+        <button
+          (click)="setSize('large')"
+          [class.bg-blue-100]="size() === 'large'"
+          [class.text-sky-900]="size() === 'large'"
+          [class.bg-slate-100]="size() !== 'large'"
+          [class.text-slate-600]="size() !== 'large'"
+          class="flex-1 px-2 py-1 text-xs rounded transition-colors duration-200"
+          [attr.aria-pressed]="size() === 'large'"
+        >
+          L
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Footer section with user info (optional) -->
+  <div class="px-3 py-3 border-t border-slate-200">
+    <div class="flex items-center gap-2">
+      <img
+        src="/assets/user-avatar.png"
+        alt="User avatar"
+        class="h-8 w-8 rounded-full object-cover shrink-0"
+      >
+      @if (isExpanded()) {
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-medium text-sky-950 truncate">Francisco Aros</div>
+          <div class="text-xs text-slate-500 truncate">Administrador</div>
+        </div>
+        <button
+          class="p-1.5 rounded-md hover:bg-slate-100 transition-colors duration-200"
+          [attr.aria-label]="'User settings'"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-slate-500"
+          >
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="12" cy="5" r="1"></circle>
+            <circle cx="12" cy="19" r="1"></circle>
+          </svg>
+        </button>
+      }
+    </div>
+  </div>
+</nav>

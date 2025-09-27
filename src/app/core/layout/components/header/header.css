@@ -1,0 +1,48 @@
+/* Custom styles for the header component */
+
+/* Ensure the header stays at the top and doesn't scroll */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+/* Smooth transition for dropdown arrow rotation */
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* Custom notification dot positioning */
+.notification-dot {
+  top: -2px;
+  right: -2px;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none;
+  }
+}
+
+/* Focus states for accessibility */
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* User dropdown animation */
+.user-dropdown {
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
